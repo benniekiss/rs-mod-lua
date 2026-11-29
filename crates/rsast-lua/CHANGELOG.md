@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.7](https://github.com/benniekiss/rs-mod-lua/compare/rsast-lua-v0.4.6...rsast-lua-v0.4.7) - 2026-11-29
+
+### Fixed
+
+- *(deps)* update pest to 2.9.7 ([#261](https://github.com/benniekiss/rs-mod-lua/pull/261))
+
 ## [0.4.6](https://github.com/benniekiss/rs-mod-lua/compare/rsast-lua-v0.4.5...rsast-lua-v0.4.6) - 2026-11-11
 
 ### Other
