@@ -74,6 +74,27 @@ describe("options#jsonschema", function ()
         assert.False(validator:validate('"value"'))
     end)
 
+    it("with_number_format#options", function ()
+        local seen = {}
+        local validator = Options.new():with_number_format("even", function (value)
+            table.insert(seen, value)
+            return value % 2 == 0
+        end):should_validate_formats(true):build({ format = "even" })
+        assert.True(validator:is_valid(2))
+        assert.False(validator:is_valid(3))
+        assert.True(validator:validate(4))
+        assert.Same({ 2, 3, 4 }, seen)
+    end)
+
+    it("handles number format callback errors#options", function ()
+        local validator = Options.new()
+            :with_number_format("broken", function () error("format failed") end)
+            :should_validate_formats(true)
+            :build({ format = "broken" })
+        assert.False(validator:is_valid("8"))
+        assert.False(validator:validate("8"))
+    end)
+
     it("with_vocabulary#options", function ()
         local vocabulary = "https://example.com/vocab/custom"
         local dialect = "https://example.com/dialect"

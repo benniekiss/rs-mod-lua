@@ -43,9 +43,10 @@ describe("evaluation#jsonschema", function ()
                         ["valid"] = true,
                     },
                     [2] = {
-                        ["evaluationPath"] = "/additionalProperties",
+                        ["annotations"] = { [1] = "foo" },
+                        ["evaluationPath"] = "/properties",
                         ["instanceLocation"] = "",
-                        ["schemaLocation"] = "/additionalProperties",
+                        ["schemaLocation"] = "/properties",
                         ["valid"] = true,
                     },
                     [3] = {
@@ -87,6 +88,12 @@ describe("evaluation#jsonschema", function ()
                         ["schemaLocation"] = "/properties/foo/contains/type",
                         ["valid"] = true,
                     },
+                    [9] = {
+                        ["evaluationPath"] = "/additionalProperties",
+                        ["instanceLocation"] = "",
+                        ["schemaLocation"] = "/additionalProperties",
+                        ["valid"] = true,
+                    },
                 },
                 ["valid"] = true,
             }
@@ -99,6 +106,7 @@ describe("evaluation#jsonschema", function ()
             local ex = {
                 ["details"] = {
                     [1] = {
+                        ["annotations"] = { [1] = "foo" },
                         ["details"] = {
                             [1] = {
                                 ["details"] = {
@@ -146,6 +154,12 @@ describe("evaluation#jsonschema", function ()
                                 ["valid"] = true,
                             },
                         },
+                        ["evaluationPath"] = "/properties",
+                        ["instanceLocation"] = "",
+                        ["schemaLocation"] = "/properties",
+                        ["valid"] = true,
+                    },
+                    [2] = {
                         ["evaluationPath"] = "/additionalProperties",
                         ["instanceLocation"] = "",
                         ["schemaLocation"] = "/additionalProperties",
@@ -165,6 +179,13 @@ describe("evaluation#jsonschema", function ()
             local eval = jsonschema.evaluate(schema, instance)
             local ex = {
                 [1] = {
+                    ["annotations"] = {
+                        [1] = "foo",
+                    },
+                    ["instance_location"] = "",
+                    ["schema_location"] = "/properties",
+                },
+                [2] = {
                     ["annotations"] = {
                         [1] = 2,
                     },
@@ -213,9 +234,10 @@ describe("evaluation#jsonschema", function ()
                         ["valid"] = false,
                     },
                     [2] = {
-                        ["evaluationPath"] = "/additionalProperties",
+                        ["droppedAnnotations"] = { [1] = "foo" },
+                        ["evaluationPath"] = "/properties",
                         ["instanceLocation"] = "",
-                        ["schemaLocation"] = "/additionalProperties",
+                        ["schemaLocation"] = "/properties",
                         ["valid"] = false,
                     },
                     [3] = {
@@ -247,6 +269,12 @@ describe("evaluation#jsonschema", function ()
                         ["instanceLocation"] = "/foo",
                         ["schemaLocation"] = "/properties/foo/contains",
                         ["valid"] = false,
+                    },
+                    [7] = {
+                        ["evaluationPath"] = "/additionalProperties",
+                        ["instanceLocation"] = "",
+                        ["schemaLocation"] = "/additionalProperties",
+                        ["valid"] = true,
                     },
                 },
                 ["valid"] = false,
@@ -294,10 +322,17 @@ describe("evaluation#jsonschema", function ()
                                 ["valid"] = false,
                             },
                         },
+                        ["droppedAnnotations"] = { [1] = "foo" },
+                        ["evaluationPath"] = "/properties",
+                        ["instanceLocation"] = "",
+                        ["schemaLocation"] = "/properties",
+                        ["valid"] = false,
+                    },
+                    [2] = {
                         ["evaluationPath"] = "/additionalProperties",
                         ["instanceLocation"] = "",
                         ["schemaLocation"] = "/additionalProperties",
-                        ["valid"] = false,
+                        ["valid"] = true,
                     },
                 },
                 ["evaluationPath"] = "",

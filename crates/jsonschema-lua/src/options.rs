@@ -377,6 +377,26 @@ impl LuaValidationOptions {
         Ok(self)
     }
 
+    #[must_use = "consumes Self"]
+    #[lua(name = "with_number_format", infallible)]
+    pub(crate) fn lua_with_number_format(
+        mut self,
+        lua: &mlua::Lua,
+        name: String,
+        format: mlua::Function,
+    ) -> mlua::Result<Self> {
+        let key = lua.create_registry_value(format)?;
+
+        self.0 = self.0.with_number_format(name, move |s| {
+            with_lua(|lua| {
+                let func = lua.registry_value::<mlua::Function>(&key)?;
+                func.call::<bool>(lua.to_value(s)?)
+            })
+            .unwrap_or(false)
+        });
+        Ok(self)
+    }
+
     #[must_use]
     #[lua(name = "with_vocabulary", infallible)]
     pub(crate) fn lua_with_vocabulary(mut self, uri: String) -> Self {

@@ -335,6 +335,8 @@ function jsonschema.PatternOptions:dfa_size_limit(limit) end
 
 ---@alias jsonschema.Format fun(value: string): boolean
 
+---@alias jsonschema.NumberFormat fun(value: number): boolean
+
 ---@alias jsonschema.Retriever fun(uri: jsonschema.Uri): any
 
 ---@alias jsonschema.KeywordCheck fun(instance: any): boolean
@@ -474,6 +476,15 @@ function jsonschema.ValidationOptions:should_ignore_unknown_formats(ignore) end
 ---@nodiscard
 ---@return self
 function jsonschema.ValidationOptions:with_format(name, format) end
+
+--- Register a format checker.
+---
+---@param name   string
+---@param format jsonschema.NumberFormat
+---
+---@nodiscard
+---@return self
+function jsonschema.ValidationOptions:with_number_format(name, format) end
 
 --- Register support for custom vocabulary.
 ---
