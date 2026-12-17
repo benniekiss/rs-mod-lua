@@ -1,5 +1,5 @@
 package = "rsre-lua"
-version = "0.5.2"
+version = "0.6.0"
 lua = ">=5.1"
 
 [project]

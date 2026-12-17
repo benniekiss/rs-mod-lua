@@ -957,7 +957,7 @@ dependencies = [
 
 [[package]]
 name = "jsonschema-lua"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "jsonschema",
  "mlua",
@@ -1152,7 +1152,7 @@ dependencies = [
 
 [[package]]
 name = "minijinja-lua"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "jiff 1.1.1",
  "minijinja",
@@ -1660,7 +1660,7 @@ dependencies = [
 
 [[package]]
 name = "rs-mod-lua-core"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "mlua",
  "serde",
@@ -1668,7 +1668,7 @@ dependencies = [
 
 [[package]]
 name = "rsast-lua"
-version = "0.4.6"
+version = "0.4.7"
 dependencies = [
  "mlua",
  "pest",
@@ -1680,7 +1680,7 @@ dependencies = [
 
 [[package]]
 name = "rsjson-lua"
-version = "0.8.3"
+version = "0.8.4"
 dependencies = [
  "mlua",
  "rs-mod-lua-core",
@@ -1690,7 +1690,7 @@ dependencies = [
 
 [[package]]
 name = "rsre-lua"
-version = "0.5.2"
+version = "0.6.0"
 dependencies = [
  "fancy-regex",
  "mlua",
