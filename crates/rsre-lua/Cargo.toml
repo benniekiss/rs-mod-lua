@@ -8,14 +8,6 @@ license.workspace = true
 keywords = ["fancy-regex", "lua", "mlua", "module", "regex"]
 categories = ["text-processing"]
 
-[lib]
-crate-type = ["cdylib", "rlib"]
-name = "rsre_lua"
-
-[dependencies]
-fancy-regex = "0.21.0"
-mlua = { workspace = true, features = ["macros"] }
-
 [features]
 default = ["lua54", "vendored"]
 lua51 = ["mlua/lua51"]
@@ -27,3 +19,11 @@ luajit = ["mlua/luajit"]
 luajit52 = ["mlua/luajit52"]
 module = ["mlua/module"]
 vendored = ["mlua/vendored"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "rsre_lua"
+
+[dependencies]
+fancy-regex = { version = "0.21.0" }
+mlua = { workspace = true, features = ["macros"] }

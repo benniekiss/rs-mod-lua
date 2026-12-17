@@ -7,14 +7,6 @@ repository.workspace = true
 license.workspace = true
 keywords = ["lua", "mlua", "module"]
 
-[lib]
-crate-type = ["lib"]
-name = "rs_mod_lua_core"
-
-[dependencies]
-mlua = { workspace = true, features = ["macros"] }
-serde = { version = "1.0.229", optional = true }
-
 [features]
 default = ["lua54", "serde", "vendored"]
 lua51 = ["mlua/lua51"]
@@ -27,3 +19,11 @@ luajit52 = ["mlua/luajit52"]
 module = ["mlua/module"]
 serde = ["dep:serde", "mlua/serde"]
 vendored = ["mlua/vendored"]
+
+[lib]
+crate-type = ["lib"]
+name = "rs_mod_lua_core"
+
+[dependencies]
+mlua = { workspace = true, features = ["macros"] }
+serde = { workspace = true, optional = true }

@@ -8,22 +8,6 @@ license.workspace = true
 keywords = ["json", "lua", "mlua", "module", "serde-json"]
 categories = ["encoding"]
 
-[lib]
-crate-type = ["cdylib", "rlib"]
-name = "rsjson_lua"
-
-[dependencies]
-mlua = { workspace = true, features = ["macros", "serde"] }
-rs-mod-lua-core = { workspace = true, features = ["serde"] }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = {
-  version = "1.0.157",
-  features = [
-    "float_roundtrip",
-    "preserve_order",
-  ]
-}
-
 [features]
 default = ["lua54", "vendored"]
 arbitrary_precision = ["serde_json/arbitrary_precision"]
@@ -36,3 +20,19 @@ luajit = ["mlua/luajit"]
 luajit52 = ["mlua/luajit52"]
 module = ["mlua/module"]
 vendored = ["mlua/vendored"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "rsjson_lua"
+
+[dependencies]
+mlua = { workspace = true, features = ["macros", "serde"] }
+rs-mod-lua-core = { workspace = true, features = ["serde"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = {
+  version = "1.0.157",
+  features = [
+    "float_roundtrip",
+    "preserve_order",
+  ]
+}

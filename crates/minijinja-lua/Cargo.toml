@@ -8,6 +8,23 @@ license.workspace = true
 keywords = ["lua", "minijinja", "mlua", "module", "templating"]
 categories = ["template-engine"]
 
+[features]
+default = ["contrib", "lua54", "vendored"]
+contrib = ["datetime", "json", "minijinja-contrib"]
+datetime = ["dep:jiff"]
+json = ["dep:serde_json"]
+lua51 = ["mlua/lua51"]
+lua52 = ["mlua/lua52"]
+lua53 = ["mlua/lua53"]
+lua54 = ["mlua/lua54"]
+lua55 = ["mlua/lua55"]
+luajit = ["mlua/luajit"]
+luajit52 = ["mlua/luajit52"]
+minijinja-contrib = ["dep:minijinja-contrib"]
+module = ["mlua/module"]
+stacker = ["minijinja/stacker"]
+vendored = ["mlua/vendored"]
+
 [lib]
 crate-type = ["cdylib", "rlib"]
 name = "minijinja_lua"
@@ -41,7 +58,7 @@ minijinja-contrib = {
 }
 mlua = { workspace = true, features = ["macros", "serde"] }
 rs-mod-lua-core = { workspace = true }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { workspace = true, features = ["derive"] }
 serde_json = {
   version = "1.0.157",
   features = [
@@ -50,20 +67,3 @@ serde_json = {
   ],
   optional = true
 }
-
-[features]
-default = ["contrib", "lua54", "vendored"]
-contrib = ["datetime", "json", "minijinja-contrib"]
-datetime = ["dep:jiff"]
-json = ["dep:serde_json"]
-lua51 = ["mlua/lua51"]
-lua52 = ["mlua/lua52"]
-lua53 = ["mlua/lua53"]
-lua54 = ["mlua/lua54"]
-lua55 = ["mlua/lua55"]
-luajit = ["mlua/luajit"]
-luajit52 = ["mlua/luajit52"]
-minijinja-contrib = ["dep:minijinja-contrib"]
-module = ["mlua/module"]
-stacker = ["minijinja/stacker"]
-vendored = ["mlua/vendored"]
