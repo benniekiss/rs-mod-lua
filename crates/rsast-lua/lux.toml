@@ -1,5 +1,5 @@
 package = "rsast-lua"
-version = "0.4.6"
+version = "0.4.7"
 lua = ">=5.1"
 
 [project]
