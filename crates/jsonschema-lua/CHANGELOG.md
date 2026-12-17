@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1](https://github.com/benniekiss/rs-mod-lua/compare/jsonschema-lua-v0.2.0...jsonschema-lua-v0.2.1) - 2026-12-17
+
+### Fixed
+
+- *(deps)* update rust crate serde_json to 1.0.157 ([#277](https://github.com/benniekiss/rs-mod-lua/pull/277))
+
 ## [0.2.0](https://github.com/benniekiss/rs-mod-lua/compare/jsonschema-lua-v0.1.0...jsonschema-lua-v0.2.0) - 2026-11-15
 
 ### Added
