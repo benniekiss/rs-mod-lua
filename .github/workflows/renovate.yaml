@@ -17,7 +17,7 @@ on:
 
 env:
   # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
-  RENOVATE_VERSION: 45.43.6
+  RENOVATE_VERSION: 45.49.0
 
 jobs:
   renovate:
