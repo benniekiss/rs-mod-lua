@@ -25,5 +25,5 @@ crate-type = ["cdylib", "rlib"]
 name = "rsre_lua"
 
 [dependencies]
-fancy-regex = { version = "0.21.0" }
+fancy-regex = { version = "0.22.0" }
 mlua = { workspace = true, features = ["macros"] }

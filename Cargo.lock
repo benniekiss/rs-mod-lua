@@ -275,6 +275,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "fancy-regex"
+version = "0.22.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1996b6de38a7c9efb92dddfc0f5da1a909aa1bee8a91641da1372caa861157b7"
+dependencies = [
+ "bit-set",
+ "regex-automata",
+ "regex-syntax",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -920,7 +931,7 @@ dependencies = [
  "bytecount",
  "data-encoding",
  "email_address",
- "fancy-regex",
+ "fancy-regex 0.21.0",
  "fraction",
  "idna",
  "itoa",
@@ -982,7 +993,7 @@ version = "0.66.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "294c4e3f8facc9cfdfb8782e7f63eb2748be44098fd41fa4e6642f01d1954517"
 dependencies = [
- "fancy-regex",
+ "fancy-regex 0.21.0",
  "indexmap",
  "jsonschema-graph",
  "jsonschema-regex",
@@ -1692,7 +1703,7 @@ dependencies = [
 name = "rsre-lua"
 version = "0.6.0"
 dependencies = [
- "fancy-regex",
+ "fancy-regex 0.22.0",
  "mlua",
 ]
 
