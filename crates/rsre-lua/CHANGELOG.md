@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1](https://github.com/benniekiss/rs-mod-lua/compare/rsre-lua-v0.6.0...rsre-lua-v0.6.1) - 2027-01-01
+
+### Fixed
+
+- *(deps)* update rust crate fancy-regex to 0.22.0 ([#296](https://github.com/benniekiss/rs-mod-lua/pull/296))
+
 ## [0.6.0](https://github.com/benniekiss/rs-mod-lua/compare/rsre-lua-v0.5.2...rsre-lua-v0.6.0) - 2026-12-17
 
 ### Fixed
